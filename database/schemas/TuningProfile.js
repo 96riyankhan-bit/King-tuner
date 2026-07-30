@@ -1,1 +1,14 @@
-const mongoose=require('mongoose');const tuningProfileSchema=new mongoose.Schema({name:{type:String,required:true},vehicle:{type:mongoose.Schema.Types.ObjectId,ref:'Vehicle',required:true},type:{type:String,enum:['Stock','Performance','Extreme','Custom'],default:'Custom'},parameters:{boost:Number,fuelMap:Number,ignitionTiming:Number,airIntake:Number,exhaustFlow:Number},performance:{horsepower:Number,torque:Number,zeroToSixty:Number,topSpeed:Number},fuelEfficiency:Number,isActive:{type:Boolean,default:false},createdAt:{type:Date,default:Date.now},updatedAt:{type:Date,default:Date.now}});module.exports=mongoose.model('TuningProfile',tuningProfileSchema);
+const mongoose = require('mongoose');
+
+const tuningProfileSchema = new mongoose.Schema({
+  name: { type: String, required: true },
+  vehicle: { type: mongoose.Schema.Types.ObjectId, ref: 'Vehicle' },
+  type: { type: String, enum: ['Stock', 'Performance', 'Extreme'], default: 'Performance' },
+  boost: Number,
+  horsepower: Number,
+  torque: Number,
+  fuelEfficiency: Number,
+  createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('TuningProfile', tuningProfileSchema);

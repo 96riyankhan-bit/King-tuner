@@ -1,1 +1,13 @@
-const mongoose=require('mongoose');const vehicleSchema=new mongoose.Schema({make:{type:String,required:true},model:{type:String,required:true},year:{type:Number,required:true},vin:{type:String,unique:true,sparse:true},engine:{type:String,required:true},transmission:String,mileage:Number,fuelType:String,createdAt:{type:Date,default:Date.now},updatedAt:{type:Date,default:Date.now}});module.exports=mongoose.model('Vehicle',vehicleSchema);
+const mongoose = require('mongoose');
+
+const vehicleSchema = new mongoose.Schema({
+  make: { type: String, required: true },
+  model: { type: String, required: true },
+  year: { type: Number, required: true },
+  engine: { type: String, required: true },
+  transmission: String,
+  mileage: Number,
+  createdAt: { type: Date, default: Date.now }
+});
+
+module.exports = mongoose.model('Vehicle', vehicleSchema);

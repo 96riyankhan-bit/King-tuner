@@ -3,27 +3,27 @@
 ## Base URL
 `http://localhost:5000/api`
 
-## Endpoints
-
-### Health Check
-- **GET** `/health` - Check API status
-
-### Version
+## Health & Info
+- **GET** `/health` - API health check
 - **GET** `/version` - Get API version
 
-### Vehicles
+## Vehicles
 - **GET** `/vehicles` - List all vehicles
-- **POST** `/vehicles` - Create new vehicle
+- **POST** `/vehicles` - Create vehicle
+- **GET** `/vehicles/:id` - Get vehicle details
+- **PUT** `/vehicles/:id` - Update vehicle
+- **DELETE** `/vehicles/:id` - Delete vehicle
 
-### Tuning Profiles
+## Tuning Profiles
 - **GET** `/profiles` - List all profiles
-- **POST** `/profiles` - Create new profile
+- **POST** `/profiles` - Create profile
 - **GET** `/profiles/:id` - Get profile details
 - **PUT** `/profiles/:id` - Update profile
 - **DELETE** `/profiles/:id` - Delete profile
 
-### Diagnostics
+## Diagnostics
 - **POST** `/diagnostics/scan` - Start diagnostic scan
+- **GET** `/diagnostics/:scanId` - Get scan results
 
 ## WebSocket
 Connect to `ws://localhost:5000` for real-time data streaming
